@@ -60,12 +60,12 @@ class PluginSettingsFragment : PreferenceFragmentCompat() {
     }
 
     private fun setupWebSearchSettings() {
-        findPreference<androidx.preference.EditTextPreference>("setting_search_plugin_custom_engine")?.apply {
+        findPreference<androidx.preference.EditTextPreference>("plugin_websearch_custom_engine")?.apply {
             setOnPreferenceChangeListener { _, newValue ->
                 try {
-                    val url = newValue.toString()
+                    val url = newValue.toString().trim()
                     // Basic URL validation
-                    if ( StringUtils.simpleContains(url, "%s") && StringUtils.isValidUrl(url) ) {
+                    if ( url.contains("%s") && StringUtils.isValidUrl(url) ) {
                         true
                     } else {
                         android.widget.Toast.makeText(
