@@ -34,7 +34,8 @@ class SearchSuggestionsPlugin(mContext: Context) : SearchPlugin(mContext) {
         searchEngineQ = if (search != "custom") {
             ( mPluginManager.getPluginSetting(PARENT_PLUGIN_ID,"engine", mContext.resources.getString(R.string.search_google_query)) as String ).split("|")[1]
         } else {
-            ( mPluginManager.getPluginSetting(PARENT_PLUGIN_ID,"custom_engine", mContext.resources.getString(R.string.search_google_query)) as String ).split("|")[1]
+            val rawCustom = (mPluginManager.getPluginSetting(PARENT_PLUGIN_ID,"custom_engine", mContext.resources.getString(R.string.search_google_query)) as String).trim()
+            if (rawCustom.contains("|")) rawCustom.substringAfter("|").trim() else rawCustom
         }
 
     }
@@ -72,7 +73,7 @@ class SearchSuggestionsPlugin(mContext: Context) : SearchPlugin(mContext) {
                             suggestion,
                             null,
                             null,
-                            IntentUtils.getLinkIntent( searchEngineQ.format( StringUtils.encodeUrl(query) ) ),
+                            IntentUtils.getLinkIntent( searchEngineQ.replace("%s", StringUtils.encodeUrl(query)) ),
                             null
                         )
                     )

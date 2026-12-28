@@ -24,7 +24,7 @@ class WebSearchPlugin(mContext: Context) : SearchPlugin(mContext) {
                     mContext.resources.getString(R.string.plugin_search_result).format(searchEngine, query),
                     null,
                     AppCompatResources.getDrawable(mContext, R.drawable.web_search_24),
-                    IntentUtils.getLinkIntent( searchEngineQ.format( StringUtils.encodeUrl(query) ) ),
+                    IntentUtils.getLinkIntent( searchEngineQ.replace("%s", StringUtils.encodeUrl(query)) ),
                     null
                 )
             ),
@@ -41,7 +41,8 @@ class WebSearchPlugin(mContext: Context) : SearchPlugin(mContext) {
         searchEngineQ = if (search != "custom") {
             ( getPluginSetting("engine", mContext.resources.getString(R.string.search_google_query)) as String ).split("|")[1]
         } else {
-            ( getPluginSetting("custom_engine", mContext.resources.getString(R.string.search_google_query)) as String ).split("|")[1]
+            val rawCustom = (getPluginSetting("custom_engine", mContext.resources.getString(R.string.search_google_query)) as String).trim()
+            if (rawCustom.contains("|")) rawCustom.substringAfter("|").trim() else rawCustom
         }
     }
 
